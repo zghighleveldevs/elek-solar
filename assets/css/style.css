@@ -745,3 +745,6 @@ button[type=submit]:disabled{opacity:.7;cursor:progress}
 .roof-notice p{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink)}
 .hero-note{font-size:14px;opacity:.85;margin:4px 0 0;font-style:italic}
 .badges-note{text-align:center;font-size:13.5px;color:var(--muted);margin:18px auto 0;max-width:640px}
+.quote-single{margin:0;font-family:var(--head);font-size:26px;line-height:1.45;color:var(--ink)}
+.quote-who{margin:18px 0 0;color:var(--navy)}
+@media (max-width:600px){.quote-single{font-size:20px}}
