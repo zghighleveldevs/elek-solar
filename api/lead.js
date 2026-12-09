@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
     property_state: clean(body.property_state, 40),
     service: clean(body.service, 80),
     monthly_bill: clean(body.bill, 40),
-    message: clean(body.description, 2000),
+    message: clean(body.description || body.message, 2000),
     sms_consent: body.sms_consent === true || body.sms_consent === 'on' || body.sms_consent === 'true',
     form_name: clean(body.form_name, 120) || 'Website Form',
     page_url: clean(body.page_url, 500),
