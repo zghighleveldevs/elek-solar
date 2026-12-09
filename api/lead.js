@@ -28,6 +28,7 @@ module.exports = async (req, res) => {
     email: clean(body.email, 160),
     phone: clean(body.phone, 40),
     address: clean(body.address, 250),
+    property_state: clean(body.property_state, 40),
     service: clean(body.service, 80),
     monthly_bill: clean(body.bill, 40),
     message: clean(body.description, 2000),
