@@ -11,6 +11,41 @@
       "source": "/home/",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/net-metering-the-southeast/",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/different-types-of-solar-panel-mounting-systems/",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/electricity-prices-are-rising-faster-than-inflation/",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/solar-power-for-section-8-housing/",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/solar-tax-credits-for-businesses-in-2024/",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/understanding-how-solar-power-works/",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/what-is-the-lifespan-of-residential-solar-panels/",
+      "destination": "/blog/",
+      "permanent": false
     }
   ],
   "headers": [
