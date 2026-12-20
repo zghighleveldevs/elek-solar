@@ -173,6 +173,7 @@
   const plansEl = $('.plans[data-period]');
   if (plansEl) {
     const frame = $('#co-frame'), empty = $('#co-empty'), alt = $('#co-alt'), link = $('#co-link');
+    const visit = $('#co-visit'), visitCb = $('#co-visit-cb'), sw = $('.checkout__switch');
     let period = 'm', chosen = null;
     const setPeriod = p => {
       period = p; plansEl.dataset.period = p;
@@ -184,9 +185,11 @@
       const b = $(`[data-choose="${k}"]`); if (!b) return;
       chosen = k;
       $$('.plan').forEach(pl => pl.classList.toggle('sel', pl.dataset.plan === k));
-      const url = period === 'y' ? b.dataset.yr : b.dataset.mo;
+      const withVisit = visitCb && visitCb.checked;
+      const url = period === 'y' ? (withVisit ? b.dataset.yrVisit : b.dataset.yr) : (withVisit ? b.dataset.moVisit : b.dataset.mo);
       $('#co-title').textContent = 'Sign Up For ' + b.dataset.name;
-      $('#co-sub').textContent = (period === 'y' ? b.dataset.pyr : b.dataset.pmo) + ' plus a one-time $199 activation. Enter your details below to pay securely.';
+      $('#co-sub').textContent = (period === 'y' ? b.dataset.pyr : b.dataset.pmo) + ' plus a one-time $199 activation' + (withVisit ? ', plus a $395 repair visit' : '') + '. Enter your details below to pay securely.';
+      if (visit) visit.hidden = false; if (sw) sw.hidden = false;
       if (frame.getAttribute('src') !== url) frame.src = url;
       frame.hidden = false; empty.hidden = true; alt.hidden = false; link.href = url;
       if (scroll) $('#checkout').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -195,9 +198,21 @@
     $$('[data-cobill]').forEach(b => b.addEventListener('click', () => setPeriod(b.dataset.cobill)));
     $$('[data-choose]').forEach(b => b.addEventListener('click', () => load(b.dataset.choose, true)));
     $$('[data-quick]').forEach(b => b.addEventListener('click', () => load(b.dataset.quick, false)));
+    if (visitCb) visitCb.addEventListener('change', () => { if (chosen) load(chosen, false); });
+    $$('[data-repair]').forEach(b => b.addEventListener('click', () => {
+      const url = b.dataset.repair; chosen = null;
+      $$('.plan').forEach(pl => pl.classList.remove('sel'));
+      $('#co-title').textContent = 'Book A Repair Visit';
+      $('#co-sub').textContent = '$595 diagnostic / repair visit (travel plus up to 1 hour onsite). After you pay, our team will reach out to schedule.';
+      if (visit) visit.hidden = true; if (sw) sw.hidden = true;
+      if (frame.getAttribute('src') !== url) frame.src = url;
+      frame.hidden = false; empty.hidden = true; alt.hidden = false; link.href = url;
+      $('#checkout').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }));
     const pre = new URLSearchParams(location.search);
     if (pre.get('billing') === 'yearly') setPeriod('y');
     if (pre.get('plan')) load(pre.get('plan'), false);
+    if (pre.has('repair') || location.hash === '#book-repair') { const rb = $('[data-repair]'); if (rb) rb.click(); }
   }
 
   /* Remember UTM tags from the landing page so they reach the CRM with the lead */

@@ -771,3 +771,19 @@ button[type=submit]:disabled{opacity:.7;cursor:progress}
 .table-wrap thead th{background:var(--navy);color:#fff}
 .table-wrap tbody tr:nth-child(even){background:#f5f7fa}
 .table-wrap td:first-child{font-weight:700}
+
+/* repair visit */
+.repair-box{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;background:#fff;border:1px solid #dde7ef;border-radius:16px;padding:40px;box-shadow:0 20px 50px -30px rgba(0,40,80,.35)}
+.repair-box__txt h2{margin:8px 0 12px}
+.repair-box__txt p{color:var(--muted);margin:0 0 12px}
+.repair-box__note{background:#eaf2f8;border-radius:10px;padding:12px 16px;color:var(--navy)!important}
+.repair-box__price{text-align:center;border-left:1px solid #e3ebf2;padding-left:30px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.repair-box__amt{font:700 52px/1 var(--head,inherit);color:var(--navy)}
+.repair-box__lbl{color:var(--muted);font-size:15px}
+.repair-box__alt{font-size:14px;color:var(--navy);font-weight:600}
+.co-visit{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:18px auto 0;max-width:620px;background:#fff8e6;border:1px solid #f3d38a;border-radius:12px;padding:14px 16px;cursor:pointer;font-size:15px;line-height:1.5;color:#3a3a3a}
+.co-visit[hidden]{display:none}
+.co-visit input{width:20px;height:20px;margin-top:2px;flex:0 0 auto;accent-color:var(--navy)}
+.co-visit em{font-style:normal;color:var(--muted)}
+.checkout__switch[hidden]{display:none}
+@media (max-width:820px){.repair-box{grid-template-columns:1fr;padding:26px}.repair-box__price{border-left:0;border-top:1px solid #e3ebf2;padding:22px 0 0}}
